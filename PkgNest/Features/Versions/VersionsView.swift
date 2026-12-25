@@ -11,8 +11,14 @@ struct VersionsView: View {
     @Bindable var model: VersionsViewModel
 
     var body: some View {
-        List(model.versions, selection: $model.selectedID) { version in
-            Text(version.name)
+        List(selection: $model.selectedID) {
+            Label("Overview", systemImage: "square.grid.2x2")
+                .tag(VersionsViewModel.overviewID)
+            Section("Node versions") {
+                ForEach(model.versions) { version in
+                    Text(version.name)
+                }
+            }
         }
         .overlay {
             if let message = model.errorMessage {

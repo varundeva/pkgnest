@@ -10,6 +10,7 @@ struct ContentView: View {
     let versionsModel: VersionsViewModel
     let packagesModel: PackagesViewModel
     let logsModel: LogsViewModel
+    let dashboardModel: DashboardViewModel
     
     var body: some View {
         NavigationSplitView {
@@ -24,7 +25,9 @@ struct ContentView: View {
                         .frame(minHeight: 100)
                 }
             } else {
-                Text("Select a Node version")
+                DashboardView(model: dashboardModel, versions: versionsModel.versions) {
+                    versionsModel.selectedID = $0.id
+                }
             }
         }
     }

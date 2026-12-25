@@ -10,6 +10,8 @@ import Observation
 
 @MainActor @Observable
 final class VersionsViewModel {
+    static let overviewID = URL(filePath: "/overview")
+    
     private(set) var versions: [NodeVersion] = []
     private(set) var errorMessage: String?
     var selectedID: NodeVersion.ID?
@@ -23,7 +25,7 @@ final class VersionsViewModel {
     func load() {
         do {
             versions = try provider.versions()
-            selectedID = selectedID ?? versions.first?.id
+            selectedID = selectedID ?? Self.overviewID
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

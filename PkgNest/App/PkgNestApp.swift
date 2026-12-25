@@ -5,6 +5,8 @@ struct PkgNestApp: App {
     @State private var versionsModel = VersionsViewModel(provider: NvmProvider())
     @State private var packagesModel: PackagesViewModel
     @State private var logsModel: LogsViewModel
+    @State private var dashboardModel = DashboardViewModel(
+        service: NpmService(runner: CommandRunner()))
 
     init() {
         let logs = LogsViewModel()
@@ -17,8 +19,9 @@ struct PkgNestApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(versionsModel: versionsModel,
-                                    packagesModel: packagesModel,
-                                    logsModel: logsModel)
+                        packagesModel: packagesModel,
+                        logsModel: logsModel,
+                        dashboardModel: dashboardModel)
         }
     }
 }
